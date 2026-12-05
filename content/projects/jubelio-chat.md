@@ -34,3 +34,4 @@ terminalLines:
 - **Language:** TypeScript
 - **Framework:** Electron JS
 - **Tools:** [Placeholder: Add verified public-safe tools]
+

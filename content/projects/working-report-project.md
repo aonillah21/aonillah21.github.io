@@ -36,3 +36,4 @@ terminalLines:
 - **Languages:** JavaScript, Java
 - **Frameworks:** React JS, Spring Boot
 - **Tools:** [Placeholder: Add verified public-safe tools]
+

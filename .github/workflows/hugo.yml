@@ -76,3 +76,4 @@ jobs:
             git commit -m "build: generate site from development (${GITHUB_SHA::7})"
             git push origin build
           fi
+
