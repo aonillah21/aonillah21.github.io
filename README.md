@@ -31,4 +31,6 @@ hugo server -D
 hugo --minify --gc
 ```
 
-For full step-by-step instructions in Indonesian (local check, build, and GitHub Pages deployment), see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
+For full step-by-step instructions in Indonesian:
+- Local check, build, and GitHub Pages deployment: [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
+- Editing portfolio data, projects, theme, and assets: [CONTENT_GUIDE.md](CONTENT_GUIDE.md)
