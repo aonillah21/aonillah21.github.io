@@ -184,3 +184,4 @@ git checkout development
    - Halaman utama, gambar `/firman.jpg`, CSS/JS minifikasi termuat dengan status HTTP `200`.
    - Halaman `/projects/` dan detail project dapat diakses.
    - `https://aonillah21.github.io/sitemap.xml` dan `https://aonillah21.github.io/index.xml` aktif dan valid.
+
