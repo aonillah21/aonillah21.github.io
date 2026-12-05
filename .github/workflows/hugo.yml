@@ -1,0 +1,78 @@
+name: Build Portfolio to build Branch
+
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "hugo-build-${{ github.ref }}"
+  cancel-in-progress: true
+
+env:
+  HUGO_VERSION: "0.171.0"
+
+jobs:
+  build-and-publish-build-branch:
+    name: Build Hugo site and update build branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - name: Build production site with Hugo
+        run: |
+          rm -rf public
+          hugo --minify --gc
+          touch public/.nojekyll
+
+      - name: Validate generated output
+        run: |
+          test -s public/index.html
+          test -s public/sitemap.xml
+          test -s public/index.xml
+          test -s public/projects/index.html
+          test -s public/firman.jpg
+          test -s public/icon/F-logo.ico
+          test -d public/images
+          echo "Validated Hugo build output in ./public"
+
+      - name: Prepare build branch worktree
+        run: |
+          git fetch origin --prune
+          if git ls-remote --exit-code --heads origin build >/dev/null 2>&1; then
+            git branch -f build origin/build
+          elif git ls-remote --exit-code --heads origin master >/dev/null 2>&1; then
+            git branch -f build origin/master
+          else
+            echo "::error::Neither origin/build nor origin/master exists."
+            exit 1
+          fi
+          git worktree add ../build-worktree build
+
+      - name: Sync public/ output to build branch
+        run: |
+          find ../build-worktree -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a public/. ../build-worktree/
+          cd ../build-worktree
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "No changes to commit on build branch."
+          else
+            git commit -m "build: generate site from development (${GITHUB_SHA::7})"
+            git push origin build
+          fi

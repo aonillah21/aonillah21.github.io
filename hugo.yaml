@@ -1,0 +1,26 @@
+baseURL: "https://aonillah21.github.io/"
+locale: "en-us"
+title: "Firman Aonillah — Portfolio"
+enableRobotsTXT: true
+disableKinds:
+  - taxonomy
+  - term
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+
+outputs:
+  home:
+    - HTML
+    - RSS
+  section:
+    - HTML
+    - RSS
+
+params:
+  description: "Portfolio of Firman Aonillah."
+  author: "Firman Aonillah"
+  favicon: "/icon/F-logo.ico"
+  defaultTheme: "dark"

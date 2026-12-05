@@ -1,0 +1,13 @@
+{{- $footer := hugo.Data.portfolio.footer -}}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="text-body-sm card-muted">
+      &copy; {{ now.Year }} {{ $footer.owner | default .Site.Params.author }}. {{ $footer.note }}
+    </p>
+    <div class="footer-links">
+      {{- range $footer.links }}
+      <a href="{{ .href }}"{{ if hasPrefix .href "http" }} target="_blank" rel="noopener noreferrer"{{ end }} class="text-label-sm footer-link focus-ring">{{ .label }}</a>
+      {{- end }}
+    </div>
+  </div>
+</footer>

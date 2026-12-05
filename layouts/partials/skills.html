@@ -1,0 +1,37 @@
+{{- $skills := hugo.Data.portfolio.skills -}}
+<section id="skills" class="container section-block">
+  <div class="skills-header">
+    <div class="skills-title-group">
+      <h2 class="text-headline-lg">{{ $skills.heading }}</h2>
+      <p class="text-body-md card-muted">{{ $skills.subtitle }}</p>
+    </div>
+
+    <div role="tablist" aria-label="Skill categories" class="skills-tablist">
+      {{- range $index, $cat := $skills.categories }}
+      <button
+        role="tab"
+        type="button"
+        data-filter="{{ $cat.id }}"
+        aria-selected="{{ if eq $index 0 }}true{{ else }}false{{ end }}"
+        tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}"
+        class="skill-tab text-label-lg focus-ring">
+        <span>{{ $cat.label }}</span>
+      </button>
+      {{- end }}
+    </div>
+  </div>
+
+  <div id="skills-grid" class="skills-grid">
+    {{- range $skills.items }}
+    <article data-category="{{ .category }}" class="skill-card">
+      <header class="skill-card-header">
+        <span class="text-label-sm {{ if eq .category "language" }}skill-cat-primary{{ else }}skill-cat-secondary{{ end }}">
+          {{ .categoryLabel }}
+        </span>
+        <h3 class="text-title-lg">{{ .name }}</h3>
+      </header>
+      <p class="text-body-sm card-muted">{{ .description }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>

@@ -1,0 +1,61 @@
+{{- $hero := hugo.Data.portfolio.hero -}}
+<section id="home" class="container hero-section">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      {{- with $hero.badgeText }}
+      <div class="status-chip text-label-sm">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">{{ $hero.badgeIcon | default "terminal" }}</span>
+        <span>{{ . }}</span>
+      </div>
+      {{- end }}
+
+      <div class="hero-heading-stack">
+        <div class="hero-greeting-row">
+          <span class="text-headline-lg">{{ $hero.greeting }}</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero-intro-row">
+          <span class="hero-accent-line" aria-hidden="true"></span>
+          <p class="text-headline-md hero-intro-text">{{ $hero.intro }}</p>
+        </div>
+
+        <h1 class="text-display-lg">{{ $hero.role }}</h1>
+      </div>
+
+      <p class="text-body-lg hero-summary">{{ $hero.summary }}</p>
+
+      <div class="hero-cta-row">
+        {{- with $hero.primaryCta }}
+        <a href="{{ .href }}" class="btn btn-primary focus-ring">{{ .label }}</a>
+        {{- end }}
+        {{- with $hero.secondaryCta }}
+        <a href="{{ .href }}" class="btn btn-secondary focus-ring">{{ .label }}</a>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit-frame">
+        <svg class="orbit-svg animate-spin-slow" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+          <circle cx="160" cy="160" r="150" stroke="currentColor" stroke-width="2" stroke-dasharray="10 10"></circle>
+          <circle cx="160" cy="160" r="130" stroke="currentColor" stroke-width="4" stroke-opacity="0.35"></circle>
+        </svg>
+
+        <span class="code-bracket code-bracket-left" aria-hidden="true">{</span>
+        <span class="code-bracket code-bracket-right" aria-hidden="true">}</span>
+
+        <div class="portrait-ring">
+          <img src="{{ $hero.portrait.src | relURL }}" alt="{{ $hero.portrait.alt }}" class="portrait-img" loading="eager">
+        </div>
+
+        {{- with $hero.statusCard.command }}
+        <div class="floating-status-card animate-float-gentle">
+          <span class="status-dot-sm" aria-hidden="true"></span>
+          <code class="text-label-sm">{{ . }}<span class="animate-cursor cursor-glyph" aria-hidden="true">_</span></code>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

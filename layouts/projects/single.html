@@ -1,0 +1,37 @@
+{{- define "main" -}}
+<section class="container section-block">
+  <div class="article-shell">
+    <div>
+      <a href="{{ "/#projects" | relURL }}" class="back-link text-label-lg focus-ring">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        <span>Back to projects</span>
+      </a>
+    </div>
+
+    <article class="article-card">
+      <header class="project-header">
+        <h1 class="text-headline-lg">{{ .Title }}</h1>
+        {{- with .Params.tags }}
+        <div class="tag-list">
+          {{- range . }}
+          <span class="tag-pill text-label-sm">{{ . }}</span>
+          {{- end }}
+        </div>
+        {{- end }}
+        {{- if or .Params.role .Params.period }}
+        <div class="article-meta text-body-sm">
+          {{- with .Params.role }}<span><strong>Role:</strong> {{ . }}</span>{{- end }}
+          {{- with .Params.period }}<span><strong>Timeframe:</strong> {{ . }}</span>{{- end }}
+        </div>
+        {{- end }}
+      </header>
+
+      {{- partial "project-preview.html" . -}}
+
+      <div class="prose text-body-md">
+        {{ .Content }}
+      </div>
+    </article>
+  </div>
+</section>
+{{- end -}}

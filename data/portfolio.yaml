@@ -1,0 +1,168 @@
+# Centralized portfolio configuration & data.
+# Edit values below (especially items marked with [Placeholder...]) and push to `development`.
+
+brand:
+  name: "Firman.dev"
+  href: "#home"
+
+navigation:
+  - label: "Home"
+    href: "/#home"
+  - label: "About"
+    href: "/#about"
+  - label: "Skills"
+    href: "/#skills"
+  - label: "Projects"
+    href: "/#projects"
+  - label: "Contact"
+    href: "/#contact"
+
+hero:
+  badgeIcon: "terminal"
+  badgeText: "[Availability status placeholder — e.g. Open to engineering roles]"
+  greeting: "Hello"
+  intro: "I'm Firman Aonillah"
+  role: "Web Developer"
+  summary: "[Add a concise 1-2 sentence overview of your engineering focus and what you build.]"
+  primaryCta:
+    label: "Get in touch"
+    href: "#contact"
+  secondaryCta:
+    label: "Explore work"
+    href: "#projects"
+  portrait:
+    src: "/firman.jpg"
+    alt: "Firman Aonillah"
+  statusCard:
+    command: 'git commit -m "ship"'
+
+marquee:
+  ariaLabel: "Core technologies"
+  items:
+    - "JavaScript"
+    - "TypeScript"
+    - "React JS"
+    - "Angular"
+    - "React Native"
+    - "Node.js"
+    - "Java"
+    - "Spring Boot"
+    - "CSS"
+
+about:
+  heading: "About me"
+  paragraphs:
+    - "Hi, I'm Firman Aonillah, a web developer from Bandung, Indonesia."
+    - "[Add a short verified bio describing your engineering background, current focus, and technical strengths.]"
+  capabilities:
+    - icon: "web"
+      title: "Frontend Engineering"
+      description: "[Add verified frontend capabilities, e.g. React JS, Angular, and responsive accessible interfaces.]"
+    - icon: "dns"
+      title: "Backend & APIs"
+      description: "[Add verified backend capabilities, e.g. Node.js and Java Spring Boot services.]"
+    - icon: "devices"
+      title: "Web & Cross-Platform Apps"
+      description: "[Add verified app experience, e.g. desktop or mobile workflows with Electron and React Native.]"
+  metrics:
+    - value: "[X]"
+      suffix: "+"
+      label: "[Metric 1 — e.g. Completed Projects]"
+    - value: "[Y]"
+      suffix: "+"
+      label: "[Metric 2 — e.g. Years Experience]"
+
+skills:
+  heading: "Skills & Tech Stack"
+  subtitle: "Languages, frameworks, and tools used across web and application development."
+  categories:
+    - id: "all"
+      label: "All"
+    - id: "language"
+      label: "Languages"
+    - id: "framework"
+      label: "Frameworks"
+    - id: "tool"
+      label: "Tools"
+  items:
+    - name: "JavaScript"
+      category: "language"
+      categoryLabel: "Language"
+      description: "[Add verified summary of your JavaScript experience.]"
+    - name: "TypeScript"
+      category: "language"
+      categoryLabel: "Language"
+      description: "[Add verified summary of your TypeScript experience.]"
+    - name: "Java"
+      category: "language"
+      categoryLabel: "Language"
+      description: "[Add verified summary of your Java experience.]"
+    - name: "CSS"
+      category: "language"
+      categoryLabel: "Language"
+      description: "[Add verified summary of your CSS and responsive layout experience.]"
+    - name: "React JS"
+      category: "framework"
+      categoryLabel: "Framework"
+      description: "[Add verified summary of your React JS experience.]"
+    - name: "Angular"
+      category: "framework"
+      categoryLabel: "Framework"
+      description: "[Add verified summary of your Angular experience.]"
+    - name: "React Native"
+      category: "framework"
+      categoryLabel: "Framework"
+      description: "[Add verified summary of your React Native experience.]"
+    - name: "Spring Boot"
+      category: "framework"
+      categoryLabel: "Framework"
+      description: "[Add verified summary of your Spring Boot experience.]"
+    - name: "Node.js"
+      category: "tool"
+      categoryLabel: "Runtime & Tool"
+      description: "[Add verified summary of your Node.js experience.]"
+    - name: "Electron JS"
+      category: "tool"
+      categoryLabel: "Runtime & Tool"
+      description: "[Add verified summary of your Electron desktop app experience.]"
+    - name: "Git & CI/CD"
+      category: "tool"
+      categoryLabel: "Tool"
+      description: "[Add verified summary of your Git and automated workflow experience.]"
+    - name: "[Additional Tool]"
+      category: "tool"
+      categoryLabel: "Tool"
+      description: "[Optional placeholder: replace with another verified tool, database, or platform.]"
+
+projectsSection:
+  heading: "Featured Work"
+
+contact:
+  heading: "[Contact headline placeholder — e.g. Have a project or role in mind?]"
+  subtitle: "[Contact subtitle placeholder — e.g. Reach out to discuss engineering work and collaboration.]"
+  ctaLabel: "Send an email"
+  email: "mailto:firmanaonillah@gmail.com"
+  channels:
+    - label: "GitHub"
+      href: "https://github.com/aonillah21"
+    - label: "LinkedIn"
+      href: "https://www.linkedin.com/in/de-firman-aonillah-31a225165/"
+    - label: "WhatsApp"
+      href: "https://wa.me/6282321265711"
+    - label: "Facebook"
+      href: "https://www.facebook.com/Aonillah21/"
+
+footer:
+  owner: "Firman Aonillah"
+  note: "Built with Hugo."
+  links:
+    - label: "GitHub"
+      href: "https://github.com/aonillah21"
+    - label: "LinkedIn"
+      href: "https://www.linkedin.com/in/de-firman-aonillah-31a225165/"
+    - label: "WhatsApp"
+      href: "https://wa.me/6282321265711"
+    - label: "Facebook"
+      href: "https://www.facebook.com/Aonillah21/"
+    - label: "Email"
+      href: "mailto:firmanaonillah@gmail.com"

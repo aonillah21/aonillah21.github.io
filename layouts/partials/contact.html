@@ -1,0 +1,18 @@
+{{- $contact := hugo.Data.portfolio.contact -}}
+<section id="contact" class="container contact-section">
+  <div class="contact-card">
+    <div class="contact-copy">
+      <h2 class="text-headline-md">{{ $contact.heading }}</h2>
+      <p class="text-body-md card-muted">{{ $contact.subtitle }}</p>
+    </div>
+
+    <div class="contact-actions">
+      {{- with $contact.email }}
+      <a href="{{ . }}" class="btn btn-primary focus-ring">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mail</span>
+        <span>{{ $contact.ctaLabel | default "Send an email" }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>

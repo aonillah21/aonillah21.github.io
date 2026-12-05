@@ -1,0 +1,23 @@
+{{- if and (eq .Params.previewType "image") .Params.previewImage -}}
+<div class="project-image-frame">
+  <img src="{{ .Params.previewImage | relURL }}" alt="{{ .Params.previewAlt | default .Title }}" loading="lazy">
+</div>
+{{- else -}}
+<div class="terminal-window">
+  <div class="terminal-chrome">
+    <span class="chrome-dot" aria-hidden="true"></span>
+    <span class="chrome-dot" aria-hidden="true"></span>
+    <span class="chrome-dot chrome-dot-active" aria-hidden="true"></span>
+    <span class="text-label-sm terminal-title">{{ .Params.terminalTitle | default (printf "%s — zsh" (.Title | urlize)) }}</span>
+  </div>
+  <pre class="terminal-body text-mono-md"><code>{{- range $i, $line := .Params.terminalLines -}}
+{{- if $i }}
+{{ end -}}
+{{- if hasPrefix $line "$" -}}
+<span class="skill-cat-primary">$</span>{{ strings.TrimPrefix "$" $line }}
+{{- else -}}
+{{ $line }}
+{{- end -}}
+{{- end -}}<span class="animate-cursor cursor-glyph" aria-hidden="true">▌</span></code></pre>
+</div>
+{{- end -}}

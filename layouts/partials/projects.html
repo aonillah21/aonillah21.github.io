@@ -1,0 +1,17 @@
+{{- $projectsData := hugo.Data.portfolio.projectsSection -}}
+{{- $projects := where .Site.RegularPages "Section" "projects" -}}
+<section id="projects" class="container section-block">
+  <div class="projects-header">
+    <h2 class="text-headline-lg">{{ $projectsData.heading | default "Featured Work" }}</h2>
+    <div class="section-stem" aria-hidden="true">
+      <span class="stem-line"></span>
+      <span class="stem-dot"></span>
+    </div>
+  </div>
+
+  <div class="projects-stack">
+    {{- range $index, $project := $projects.ByWeight }}
+      {{- partial "project-card.html" (dict "project" $project "reversed" (eq (mod $index 2) 1) "headingTag" "h3") -}}
+    {{- end }}
+  </div>
+</section>

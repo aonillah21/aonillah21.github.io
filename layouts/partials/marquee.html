@@ -1,0 +1,13 @@
+{{- $marquee := hugo.Data.portfolio.marquee -}}
+{{- if $marquee.items -}}
+<section aria-label="{{ $marquee.ariaLabel | default "Core technologies" }}" class="marquee-section marquee-wrapper">
+  <div class="marquee-track animate-marquee">
+    {{- range seq 2 }}
+      {{- range $marquee.items }}
+      <span class="text-mono-md marquee-item">{{ . }}</span>
+      <span class="marquee-sep" aria-hidden="true">/</span>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end -}}

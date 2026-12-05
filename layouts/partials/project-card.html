@@ -1,0 +1,32 @@
+{{- $project := .project -}}
+{{- $isReversed := .reversed | default false -}}
+{{- $headingTag := .headingTag | default "h3" -}}
+<article class="project-card{{ if $isReversed }} is-reversed{{ end }}">
+  <div class="project-col project-content-col project-content">
+    <header class="project-header">
+      {{ printf "<%s class=\"text-headline-md\">" $headingTag | safeHTML }}
+        <a href="{{ $project.RelPermalink }}" class="project-title-link focus-ring">{{ $project.Title }}</a>
+      {{ printf "</%s>" $headingTag | safeHTML }}
+      {{- with $project.Params.tags }}
+      <div class="tag-list">
+        {{- range . }}
+        <span class="tag-pill text-label-sm">{{ . }}</span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+
+    <p class="text-body-md project-summary">{{ $project.Params.summary | default $project.Summary }}</p>
+
+    <div class="project-link-row">
+      <a href="{{ $project.RelPermalink }}" class="project-detail-link text-label-lg focus-ring">
+        <span>View details</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="project-col project-visual-col">
+    {{- partial "project-preview.html" $project -}}
+  </div>
+</article>

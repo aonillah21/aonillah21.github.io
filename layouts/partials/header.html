@@ -1,0 +1,31 @@
+{{- $data := hugo.Data.portfolio -}}
+{{- $isHome := .IsHome -}}
+{{- $section := .Section -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ $data.brand.href | default "/" | relURL }}" class="brand-link focus-ring">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="text-title-lg">{{ $data.brand.name | default .Site.Title }}</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="desktop-nav">
+      {{- range $index, $item := $data.navigation }}
+      {{- $active := or (and $isHome (eq $index 0)) (and (eq $section "projects") (eq $item.label "Projects")) -}}
+      <a href="{{ $item.href | relURL }}" class="nav-link text-label-lg focus-ring{{ if $active }} is-active{{ end }}">{{ $item.label }}</a>
+      {{- end }}
+    </nav>
+
+    <div class="mobile-actions">
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="icon-btn focus-ring">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Mobile navigation" class="mobile-drawer hidden">
+    {{- range $index, $item := $data.navigation }}
+    {{- $active := or (and $isHome (eq $index 0)) (and (eq $section "projects") (eq $item.label "Projects")) -}}
+    <a href="{{ $item.href | relURL }}" class="nav-link text-label-lg focus-ring{{ if $active }} is-active{{ end }}">{{ $item.label }}</a>
+    {{- end }}
+  </nav>
+</header>

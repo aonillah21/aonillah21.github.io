@@ -1,0 +1,20 @@
+{{- define "main" -}}
+<section class="container section-block">
+  <div class="projects-header">
+    <h1 class="text-headline-lg">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="text-body-md card-muted">{{ . }}</p>
+    {{- end }}
+    <div class="section-stem" aria-hidden="true">
+      <span class="stem-line"></span>
+      <span class="stem-dot"></span>
+    </div>
+  </div>
+
+  <div class="projects-stack">
+    {{- range $index, $project := .Pages.ByWeight }}
+      {{- partial "project-card.html" (dict "project" $project "reversed" (eq (mod $index 2) 1) "headingTag" "h2") -}}
+    {{- end }}
+  </div>
+</section>
+{{- end -}}

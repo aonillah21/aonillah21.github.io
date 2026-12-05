@@ -1,0 +1,38 @@
+{{- $about := hugo.Data.portfolio.about -}}
+<section id="about" class="container section-block">
+  <div class="bento-grid">
+    <div class="capabilities-col">
+      {{- range $about.capabilities }}
+      <article class="capability-card">
+        <span class="material-symbols-outlined capability-icon" aria-hidden="true">{{ .icon }}</span>
+        <div class="capability-body">
+          <h3 class="text-title-lg">{{ .title }}</h3>
+          <p class="text-body-sm card-muted">{{ .description }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+
+    <div class="about-card">
+      <div class="about-copy">
+        <h2 class="text-headline-lg">{{ $about.heading }}</h2>
+        {{- range $about.paragraphs }}
+        <p class="text-body-md about-text">{{ . }}</p>
+        {{- end }}
+      </div>
+
+      {{- with $about.metrics }}
+      <div class="metrics-grid">
+        {{- range . }}
+        <div class="metric-item">
+          <span class="text-headline-lg metric-value">
+            {{ .value }}<span class="metric-accent">{{ .suffix }}</span>
+          </span>
+          <span class="text-body-sm card-muted">{{ .label }}</span>
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

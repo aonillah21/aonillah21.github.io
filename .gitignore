@@ -1,0 +1,8 @@
+# Hugo generated output (published separately to the `build` branch)
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# OS artifacts
+.DS_Store
+Thumbs.db
