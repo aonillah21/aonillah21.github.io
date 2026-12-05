@@ -30,3 +30,5 @@ hugo server -D
 # Production build check (matches CI)
 hugo --minify --gc
 ```
+
+For full step-by-step instructions in Indonesian (local check, build, and GitHub Pages deployment), see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
