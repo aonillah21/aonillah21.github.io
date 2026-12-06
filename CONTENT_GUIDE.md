@@ -279,3 +279,4 @@ Setiap selesai mengubah data atau aset:
    ```
 
 4. Setelah GitHub Actions selesai memperbarui branch `build`, review lalu merge `build` ke `master` menggunakan **merge commit** (lihat langkah lengkapnya di [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)).
+
